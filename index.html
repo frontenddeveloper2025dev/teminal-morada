@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alejandra Bárcena - Backend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+        }
+        
+        .terminal-window {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #8b5cf6;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+        
+        .terminal-header {
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+            border-radius: 10px 10px 0 0;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .terminal-content {
+            padding: 24px;
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+        
+        .prompt {
+            color: #8b5cf6;
+            font-weight: 600;
+        }
+        
+        .command {
+            color: #3b82f6;
+            font-weight: 500;
+        }
+        
+        .output {
+            color: #e5e7eb;
+            margin-left: 20px;
+        }
+        
+        .section-title {
+            color: #8b5cf6;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 24px 0 12px 0;
+            border-bottom: 1px solid #374151;
+            padding-bottom: 8px;
+        }
+        
+        .highlight {
+            color: #60a5fa;
+            font-weight: 600;
+        }
+        
+        .success {
+            color: #10b981;
+        }
+        
+        .warning {
+            color: #f59e0b;
+        }
+        
+        .error {
+            color: #ef4444;
+        }
+        
+        .typing-animation {
+            border-right: 2px solid #8b5cf6;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #8b5cf6; }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        .skill-tag {
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid #8b5cf6;
+            color: #c4b5fd;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 2px 4px;
+        }
+        
+        .contact-link {
+            color: #60a5fa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-link:hover {
+            color: #93c5fd;
+            text-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
+        }
+        
+        .job-entry {
+            margin: 16px 0;
+            padding: 16px;
+            background: rgba(55, 65, 81, 0.3);
+            border-left: 3px solid #3b82f6;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .education-entry {
+            margin: 12px 0;
+            padding: 12px;
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 3px solid #8b5cf6;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .terminal-content {
+                padding: 16px;
+                font-size: 0.9rem;
+            }
+            
+            .skill-tag {
+                font-size: 0.8rem;
+                padding: 3px 8px;
+            }
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="max-w-4xl mx-auto">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-dot bg-red-500"></div>
+                <div class="terminal-dot bg-yellow-500"></div>
+                <div class="terminal-dot bg-green-500"></div>
+                <span class="text-white font-semibold ml-4">alejandra@backend-dev:~$</span>
+            </div>
+            
+            <div class="terminal-content">
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">cat profile.txt</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="text-2xl font-bold mb-2">
+                        🟣 <span class="highlight">Alejandra Bárcena</span>
+                    </div>
+                    <div class="text-lg mb-4">
+                        <span class="success">Desarrolladora Backend</span> | 
+                        <span class="warning">Comunicación Estratégica</span> | 
+                        <span class="error">Diseño Digital</span>
+                    </div>
+                    <div class="mb-4">
+                        📍 Ciudad de México · 
+                        ✉️ <a href="mailto:zukuntwellefanzine@gmail.com" class="contact-link">zukuntwellefanzine@gmail.com</a> · 
+                        📞 <a href="tel:+525610677516" class="contact-link">+52 5610677516</a>
+                    </div>
+                    <div class="mb-6">
+                        🔗 <a href="https://github.com/zukunftwellefanzine" target="_blank" class="contact-link">github.com/zukunftwellefanzine</a>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">cat summary.md</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="section-title">🔹 RESUMEN PROFESIONAL</div>
+                    <p class="mb-4">
+                        <span class="highlight">Desarrolladora Backend</span> enfocada en crear soluciones digitales funcionales, con más de <span class="success">10 años</span> de experiencia en medios y comunicación organizacional.
+                    </p>
+                    <div class="mb-4">
+                        <div class="font-bold text-lg highlight mb-2">Creando soluciones digitales con propósito</div>
+                        <p class="mb-3">
+                            Combino tecnología y arte digital para diseñar experiencias que conectan con las personas y aportan valor social. Mi trabajo busca integrar funcionalidad, estética y propósito.
+                        </p>
+                        <p class="mb-3">
+                            He trabajado con empresas privadas, gobiernos y organizaciones sociales, siempre priorizando la accesibilidad, diversidad y buenas prácticas en el desarrollo.
+                        </p>
+                        <p class="mb-3">
+                            Mi enfoque integra desarrollo técnico con diseño estratégico, creando experiencias digitales que no solo funcionan, sino que tienen identidad y generan valor real.
+                        </p>
+                    </div>
+                    <p class="mb-4">
+                        Manejo tecnologías como <span class="skill-tag">Python</span> <span class="skill-tag">Java</span> <span class="skill-tag">SQL</span> <span class="skill-tag">REST APIs</span> <span class="skill-tag">React</span> <span class="skill-tag">Supabase</span> <span class="skill-tag">Figma</span>.
+                    </p>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">ls -la experience/</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="section-title">🟦 EXPERIENCIA LABORAL</div>
+                    
+                    <div class="job-entry">
+                        <div class="font-bold text-lg highlight">Omicron Transformación Digital</div>
+                        <div class="text-warning font-semibold">Project Manager / Desarrolladora – 2024 - Actualidad</div>
+                        <ul class="mt-2 ml-4">
+                            <li>• Coordinación de equipos multidisciplinarios para el diseño y entrega de plataformas web.</li>
+                            <li>• Supervisión técnica de herramientas educativas y de inclusión digital.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="font-bold text-lg highlight">Cave Electromecánica SA de CV</div>
+                        <div class="text-warning font-semibold">Comunicación Organizacional – 2022 - 2024</div>
+                        <ul class="mt-2 ml-4">
+                            <li>• Estrategia de comunicación interna/externa y diseño de identidad visual.</li>
+                            <li>• Gestión de contenidos digitales y materiales corporativos.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="font-bold text-lg highlight">BA Electromecánicos SA de CV</div>
+                        <div class="text-warning font-semibold">Comunicación Organizacional – 2015 - 2022</div>
+                        <ul class="mt-2 ml-4">
+                            <li>• Implementación de medios internos y cultura organizacional.</li>
+                            <li>• Campañas informativas y editoriales digitales.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="font-bold text-lg highlight">Alcaldía Álvaro Obregón – Desarrollo Social</div>
+                        <div class="text-warning font-semibold">Atención Ciudadana – 2018 - 2021</div>
+                        <ul class="mt-2 ml-4">
+                            <li>• Apoyo directo a población en situación de vulnerabilidad.</li>
+                            <li>• Gestión de programas sociales y campañas institucionales.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">cat education.json</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="section-title">🟦 EDUCACIÓN FORMAL</div>
+                    
+                    <div class="education-entry">
+                        <div class="font-bold highlight">Maestría en Comunicación e Identidad Corporativa</div>
+                        <div class="text-success">Universidad Internacional de La Rioja | 2020 - 2021</div>
+                    </div>
+
+                    <div class="education-entry">
+                        <div class="font-bold highlight">Maestría en Diseño y Creatividad Digital</div>
+                        <div class="text-success">Centro Universitario de la Comunicación | 2016 - 2017</div>
+                    </div>
+
+                    <div class="education-entry">
+                        <div class="font-bold highlight">Licenciatura en Ciencias de la Comunicación</div>
+                        <div class="text-success">Universidad del Valle de México | 2006 - 2009</div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">find ./certifications -type f</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="section-title">🟦 FORMACIÓN TÉCNICA & COMPLEMENTARIA</div>
+                    
+                    <div class="education-entry">
+                        <div class="font-bold highlight">Carrera Técnica en Producción de Radio y Televisión</div>
+                        <div class="text-success">Centro Raúl del Campo Jr. | 2007 - 2009</div>
+                    </div>
+
+                    <div class="education-entry">
+                        <div class="font-bold highlight">Carrera Técnica en Producción Fotográfica</div>
+                        <div class="text-success">Escuela Activa de Fotografía / Universidad Iberoamericana | 2014 - 2015</div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">cat languages.txt</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="section-title">🌐 IDIOMAS</div>
+                    
+                    <div class="education-entry">
+                        <div class="font-bold highlight">Inglés — Nivel B2</div>
+                        <div class="text-success">The Anglo</div>
+                    </div>
+
+                    <div class="education-entry">
+                        <div class="font-bold highlight">Alemán — Nivel B1 (en proceso de presentación)</div>
+                        <div class="text-success">Goethe Institut</div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">tree skills/ --depth=3</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="section-title">🛠️ HABILIDADES TÉCNICAS</div>
+                    
+                    <div class="mb-6">
+                        <div class="font-bold text-lg highlight mb-3">Desarrollo Web & Backend</div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">Flask</span>
+                            <span class="skill-tag">SQLAlchemy</span>
+                            <span class="skill-tag">Node.js</span>
+                        </div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">Supabase</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                        </div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">GitHub</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">Render</span>
+                            <span class="skill-tag">Replit</span>
+                            <span class="skill-tag">Vercel</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="font-bold text-lg highlight mb-3">Frontend & Diseño Visual</div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React + Vite</span>
+                        </div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">Bootstrap 5</span>
+                            <span class="skill-tag">Tailwind CSS</span>
+                            <span class="skill-tag">Lucide Icons</span>
+                        </div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Canva</span>
+                            <span class="skill-tag">Wix</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="font-bold text-lg highlight mb-3">Diseño Gráfico y Producción Digital</div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">Adobe Photoshop</span>
+                            <span class="skill-tag">Illustrator</span>
+                            <span class="skill-tag">InDesign</span>
+                        </div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">Producción editorial</span>
+                            <span class="skill-tag">Branding</span>
+                            <span class="skill-tag">Diseño de portadas</span>
+                        </div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">Edición fotográfica</span>
+                            <span class="skill-tag">Diseño de moda</span>
+                            <span class="skill-tag">Coolhunting</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="font-bold text-lg highlight mb-3">Multimedia y Comunicación</div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">Producción de radio</span>
+                            <span class="skill-tag">Guion</span>
+                            <span class="skill-tag">Locución</span>
+                            <span class="skill-tag">Postproducción</span>
+                        </div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">Storytelling visual</span>
+                            <span class="skill-tag">Fotografía artística</span>
+                            <span class="skill-tag">Fotografía periodística</span>
+                        </div>
+                        <div class="ml-4 mb-4">
+                            <span class="skill-tag">Comunicación social</span>
+                            <span class="skill-tag">Identidad corporativa</span>
+                            <span class="skill-tag">Activismo digital</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">ls -la tools/</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="section-title">🧰 HERRAMIENTAS & PLATAFORMAS</div>
+                    
+                    <div class="mb-4">
+                        <div class="font-bold highlight">IDE y Desarrollo:</div>
+                        <div class="ml-4 mt-2">
+                            <span class="skill-tag">Visual Studio Code</span>
+                            <span class="skill-tag">GitHub</span>
+                            <span class="skill-tag">GitHub Projects</span>
+                            <span class="skill-tag">StackBlitz</span>
+                            <span class="skill-tag">Replit</span>
+                            <span class="skill-tag">Render</span>
+                            <span class="skill-tag">Vercel</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="font-bold highlight">Diseño UI/UX y Creatividad:</div>
+                        <div class="ml-4 mt-2">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Canva</span>
+                            <span class="skill-tag">Adobe Creative Cloud</span>
+                            <span class="skill-tag">Photoshop</span>
+                            <span class="skill-tag">Illustrator</span>
+                            <span class="skill-tag">InDesign</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="font-bold highlight">Prototipado & No-Code/Low-Code:</div>
+                        <div class="ml-4 mt-2">
+                            <span class="skill-tag">Make</span>
+                            <span class="skill-tag">Bolt</span>
+                            <span class="skill-tag">Wix</span>
+                            <span class="skill-tag">Supabase</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="font-bold highlight">Gestión & Organización:</div>
+                        <div class="ml-4 mt-2">
+                            <span class="skill-tag">Trello</span>
+                            <span class="skill-tag">Notion</span>
+                            <span class="skill-tag">Google Drive</span>
+                            <span class="skill-tag">Slack</span>
+                            <span class="skill-tag">Coursera</span>
+                            <span class="skill-tag">Duolingo</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="font-bold highlight">AI & Automatización:</div>
+                        <div class="ml-4 mt-2">
+                            <span class="skill-tag">ChatGPT (uso avanzado)</span>
+                            <span class="skill-tag">Generación de contenido</span>
+                            <span class="skill-tag">Prompts estratégicos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">find ./projects -name "*.java" -o -name "*.py" -o -name "*.js"</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="section-title">💻 TECH PROJECTS DESTACADOS</div>
+                    
+                    <div class="job-entry">
+                        <div class="font-bold text-lg">📚 <span class="highlight">Library Manager</span> – Java + SQL</div>
+                        <div class="text-sm mt-2">CRUD completo con Swagger/OpenAPI, tests en JUnit, y despliegue local con Docker.</div>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="font-bold text-lg">💱 <span class="highlight">Convertidor de Divisas</span> – JavaScript + Zod</div>
+                        <div class="text-sm mt-2">Microservicio REST validado con Zod, cacheo en memoria, tests en Jest y CI/CD con GitHub Actions.</div>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="font-bold text-lg">🛒 <span class="highlight">Amazon Tracker</span> – Python</div>
+                        <div class="text-sm mt-2">Scraping y consumo de APIs públicas para rastrear precios. Pruebas con Pytest.</div>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="font-bold text-lg">🧠 <span class="highlight">Connectivity Monitor</span> – Python</div>
+                        <div class="text-sm mt-2">CLI para monitoreo periódico de sitios web, con historial persistente.</div>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="font-bold text-lg">🔐 <span class="highlight">Password Generator</span> – Python</div>
+                        <div class="text-sm mt-2">Script generador de contraseñas seguras y aleatorias.</div>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="font-bold text-lg">🧩 <span class="highlight">Sudoku Solver</span> – Python</div>
+                        <div class="text-sm mt-2">Resolución automática de tableros Sudoku usando algoritmos básicos.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="font-bold highlight text-lg mb-2">🎮 Juegos clásicos en Python</div>
+                        <div class="ml-4">
+                            <span class="skill-tag">Piedra / Papel / Tijera</span>
+                            <span class="skill-tag">Tic-Tac-Toe</span>
+                            <span class="skill-tag">Cuenta regresiva</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="font-bold highlight text-lg mb-2">🖥️ Web Projects</div>
+                        <div class="ml-4 space-y-2">
+                            <div>• <span class="text-warning">Formulario de pagos</span> – JavaScript</div>
+                            <div>• <span class="text-warning">Calculadora científica</span> – Java</div>
+                            <div>• <span class="text-warning">Aplicación de chat</span> – Java</div>
+                            <div>• <span class="text-warning">🌐 Portal de Empleo</span> – Java (Plataforma para que empresas publiquen vacantes y candidatos apliquen)</div>
+                            <div>• <span class="text-warning">🛍️ E-Commerce Java</span> – Full App (Sistema completo con catálogo, carrito, métodos de pago)</div>
+                            <div>• <span class="text-warning">🔎 Motor de búsqueda</span> – Java (Aplicación tipo buscador textual, simulando patrones de indexación)</div>
+                            <div>• <span class="text-warning">📦 Sistema de gestión de inventarios</span> – Java (Alta, baja y modificación de productos, con filtros y control de stock)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">cat learning.log</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="section-title">🧪 EXPLORACIÓN & APRENDIZAJE ADICIONAL</div>
+                    
+                    <div class="ml-4 space-y-2">
+                        <div>• <span class="skill-tag">Rust & C++</span> (algoritmos básicos, performance)</div>
+                        <div>• <span class="skill-tag">Inteligencia Artificial</span> (bases y aplicaciones simples)</div>
+                        <div>• <span class="skill-tag">Arduino</span>, <span class="skill-tag">Raspberry Pi</span>, domótica y robótica</div>
+                        <div>• <span class="skill-tag">Impresión 3D</span></div>
+                        <div>• <span class="skill-tag">Criptografía básica</span></div>
+                        <div>• <span class="success font-semibold">Interés:</span> <span class="highlight">Tecnología + Innovación Pública</span></div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">ls creative_projects/</span>
+                </div>
+                
+                <div class="output mb-8">
+                    <div class="section-title">🌈 PROYECTOS CREATIVOS</div>
+                    
+                    <div class="ml-4 space-y-3">
+                        <div class="job-entry">
+                            <div class="font-bold highlight">🐕 Patsygram</div>
+                            <div class="text-sm">App inspirada en tu perrita</div>
+                        </div>
+                        <div class="job-entry">
+                            <div class="font-bold highlight">🏳️‍🌈 Fanzine LGBT interactivo</div>
+                            <div class="text-sm">Publicación digital interactiva</div>
+                        </div>
+                        <div class="job-entry">
+                            <div class="font-bold highlight">🧘 Blog de meditación y bienestar digital</div>
+                            <div class="text-sm">Contenido wellness y mindfulness</div>
+                        </div>
+                        <div class="job-entry">
+                            <div class="font-bold highlight">🎨 Diseño y branding para tienda creativa</div>
+                            <div class="text-sm">E-commerce completo con identidad visual</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="prompt">alejandra@backend-dev:~$</span> <span class="command">echo "¡Gracias por revisar mi perfil!" && exit</span>
+                </div>
+                
+                <div class="output">
+                    <div class="success font-semibold">¡Gracias por revisar mi perfil!</div>
+                    <div class="mt-4">
+                        <span class="prompt">alejandra@backend-dev:~$</span> <span class="typing-animation">&nbsp;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Efecto de escritura en tiempo real
+        document.addEventListener('DOMContentLoaded', function() {
+            const commands = document.querySelectorAll('.command');
+            
+            commands.forEach((command, index) => {
+                setTimeout(() => {
+                    command.style.opacity = '0';
+                    command.style.animation = 'fadeIn 0.5s ease-in forwards';
+                }, index * 200);
+            });
+        });
+
+        // Agregar estilos de animación
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateX(-10px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</head>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9955671c9538a634',t:'MTc2MTYwMTc2MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></html>
